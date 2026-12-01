@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f3efe8">
+  <meta name="description" content="شش برنامهٔ جدا برای صفحهٔ اصلی گوشی: کارها، توسعه، بیداری، هزینه‌ها و هدف‌ها. تاریخ‌ها شمسی است.">
+  <title>شش برنامهٔ شمسی</title>
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="stylesheet" href="shared/base.css">
+  <link rel="stylesheet" href="home.css">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("pwa-theme");
+        if (t !== "light" && t !== "dark") {
+          t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        document.documentElement.setAttribute("data-theme", t);
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", t === "dark" ? "#12110f" : "#f3efe8");
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <p class="today" id="today-label"></p>
+    <h1>شش برنامه برای صفحهٔ اصلی</h1>
+    <p class="lead">هر کدام برنامهٔ خودش است، با آیکون و نام جدا، و بعد از یک بار باز شدن بدون اینترنت هم کار می‌کند. تاریخ‌ها شمسی‌اند و داده‌ها روی خود گوشی می‌مانند. برای نصب، هر برنامه را جدا باز کنید و به صفحهٔ اصلی اضافه کنید.</p>
+
+    <nav class="apps" aria-label="برنامه‌ها">
+      <a class="app-link" href="roozmareh/">
+        <img src="roozmareh/icon-192.png" alt="" width="64" height="64">
+        <span><strong>کارهای روزمره</strong><em>کار امروز و این هفته، با تکرار</em></span>
+        <span class="go">باز کردن</span>
+      </a>
+      <a class="app-link" href="tosee/">
+        <img src="tosee/icon-192.png" alt="" width="64" height="64">
+        <span><strong>توسعه اپلیکیشن</strong><em>ایده و کار، جدا برای هر پروژه</em></span>
+        <span class="go">باز کردن</span>
+      </a>
+      <a class="app-link" href="bidari/">
+        <img src="bidari/icon-192.png" alt="" width="64" height="64">
+        <span><strong>ساعت بیداری</strong><em>ساعت هر روز، شمارش و زنجیره</em></span>
+        <span class="go">باز کردن</span>
+      </a>
+      <a class="app-link" href="hazineh/">
+        <img src="hazineh/icon-192.png" alt="" width="64" height="64">
+        <span><strong>هزینه‌های ثابت</strong><em>مبلغ به تومان و سررسید ماه</em></span>
+        <span class="go">باز کردن</span>
+      </a>
+      <a class="app-link" href="ahdaf-kotah/">
+        <img src="ahdaf-kotah/icon-192.png" alt="" width="64" height="64">
+        <span><strong>اهداف کوتاه‌مدت</strong><em>تاریخ نزدیک، درصد و قدم</em></span>
+        <span class="go">باز کردن</span>
+      </a>
+      <a class="app-link" href="ahdaf-boland/">
+        <img src="ahdaf-boland/icon-192.png" alt="" width="64" height="64">
+        <span><strong>اهداف بلندمدت</strong><em>مرحله‌ها و نمای هر سال</em></span>
+        <span class="go">باز کردن</span>
+      </a>
+    </nav>
+
+    <section class="panel" style="margin-top:16px">
+      <h2>نصب روی گوشی</h2>
+      <p>هر برنامه را جداگانه باز کنید و همان صفحه را به صفحهٔ اصلی اضافه کنید. اگر فقط همین فهرست را اضافه کنید، یک آیکون برای هر شش‌تا ساخته نمی‌شود.</p>
+      <h2>اندروید، Chrome</h2>
+      <ol>
+        <li>برنامه را باز کنید.</li>
+        <li>منوی سه‌نقطه را بزنید.</li>
+        <li>Add to Home screen یا «افزودن به صفحهٔ اصلی» را انتخاب کنید.</li>
+      </ol>
+      <h2>آیفون، Safari</h2>
+      <ol>
+        <li>برنامه را در Safari باز کنید، نه در Chrome.</li>
+        <li>دکمهٔ Share (مربع با فلش رو به بالا) را بزنید.</li>
+        <li>Add to Home Screen یا «افزودن به صفحهٔ اصلی» را انتخاب کنید.</li>
+      </ol>
+      <p>بار اول باید اینترنت باشد تا برای استفادهٔ آفلاین ذخیره شود. داخل هر برنامه دکمهٔ پشتیبان، خروجی و ورود JSON دارد. اگر اول در مرورگر چیزی نوشته‌اید و بعد آیکون را نصب کرده‌اید، ممکن است حافظه‌شان جدا باشد؛ با همان پروندهٔ JSON منتقل کنید.</p>
+    </section>
+
+  </div>
+  <script src="shared/vendor/jalaali.js"></script>
+  <script src="shared/jalali.js"></script>
+  <script>
+    document.getElementById("today-label").textContent = Jalali.formatLong(Jalali.today());
+  </script>
+</body>
+</html>

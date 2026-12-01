@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "توسعه اپلیکیشن",
+  "short_name": "توسعه",
+  "description": "ایده و کار هر پروژه، از ایده تا در حال انجام و انجام‌شد.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "dir": "rtl",
+  "lang": "fa",
+  "background_color": "#f3efe8",
+  "theme_color": "#4F46E5",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -1,0 +1,10 @@
+html {
+  --accent: #E11D48;
+  --accent-soft: #ffe4e6;
+  --on-accent: #ffffff;
+}
+html[data-theme="dark"] {
+  --accent: #fda4af;
+  --accent-soft: #3f0714;
+  --on-accent: #3f0714;
+}

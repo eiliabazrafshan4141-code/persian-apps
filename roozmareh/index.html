@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-accent="#0F766E">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0F766E">
+  <meta name="description" content="کارهای روزانه با تاریخ شمسی، تکرار روزهای هفته، و تیک انجام.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="روزمره">
+  <title>کارهای روزمره</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="app.css">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("pwa-theme");
+        if (t !== "light" && t !== "dark") {
+          t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        var root = document.documentElement;
+        root.setAttribute("data-theme", t);
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", t === "dark" ? "#12110f" : (root.getAttribute("data-accent") || "#0F766E"));
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <div>
+        <p class="today" id="today-label"></p>
+        <h1>کارهای روزمره</h1>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="icon-btn" id="theme-btn" aria-label="روشنایی"></button>
+        <button type="button" class="icon-btn" id="backup-btn" aria-label="پشتیبان"></button>
+      </div>
+    </header>
+    <main id="main"></main>
+  </div>
+  <div class="dock"><button type="button" class="btn btn-primary btn-block" id="add-btn">افزودن کار</button></div>
+  <div id="sheet-root"></div>
+  <div id="picker-root"></div>
+  <div id="toast" class="toast" hidden></div>
+  <script src="../shared/vendor/jalaali.js"></script>
+  <script src="../shared/jalali.js"></script>
+  <script src="../shared/domain.js"></script>
+  <script src="../shared/ui.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
